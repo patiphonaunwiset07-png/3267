@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ComEd Gift Exchange 2027 — ห้อง 28403-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- QR Code Generator (lightweight CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
+</head>
+<body data-theme="warm">
+  <!-- Ambient subtle canvas background (disabled on reduced motion) -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation Shell -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-mark">CE</div>
+        <div class="brand-text">
+          <span class="brand-title">ComEd New Year</span>
+          <span class="brand-sub">6 ม.ค. 2570 · ห้อง 28403-1</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="เมนูหลัก">
+        <button class="nav-btn active" data-view="register">
+          <span class="nav-dot"></span>ลงทะเบียน
+        </button>
+        <button class="nav-btn" data-view="ticket">ตั๋วของฉัน</button>
+        <button class="nav-btn" data-view="wheel">วงล้อสุ่ม</button>
+        <button class="nav-btn" data-view="stage">เวที</button>
+        <button class="nav-btn" data-view="staff">สตาฟ</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" title="สลับธีมสี" aria-label="สลับธีมสี">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn" id="soundToggle" title="เปิด/ปิดเสียงเอฟเฟกต์" aria-label="เปิดหรือปิดเสียง">
+          <svg id="soundIconOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="soundIconOff" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Live Status Strip -->
+    <section class="status-strip" aria-label="สถานะงานสด">
+      <div class="stat-pill">
+        <span class="stat-label">ลงทะเบียนแล้ว</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">เช็กอินรับของแล้ว</span>
+        <strong class="stat-value accent" id="statChecked">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">รอสตาฟสแกน</span>
+        <strong class="stat-value" id="statPending">0</strong>
+      </div>
+      <div class="stat-pill hide-sm">
+        <span class="stat-label">สุ่มแจกไปแล้ว</span>
+        <strong class="stat-value success" id="statDrawn">0</strong>
+      </div>
+      <div class="live-indicator" title="สถานะฐานข้อมูล">
+        <span class="pulse-dot" id="dbDot"></span>
+        <span id="dbStatusText">Local Mode</span>
+      </div>
+    </section>
+
+    <!-- VIEW 1: REGISTER -->
+    <section id="view-register" class="view active">
+      <div class="split-layout">
+        <div class="hero-copy">
+          <div class="eyebrow">สาขาครุศาสตร์คอมพิวเตอร์ · มรภ.สุรินทร์</div>
+          <h1>ลงทะเบียนของขวัญ<br />ปีใหม่ 2570</h1>
+          <p class="lead">
+            กรอกชื่อ เลือกชั้นปี และแนบรูปของขวัญ (งบ 100 บาท) ระบบจะออก <strong>QR Code</strong> ให้ทันที
+            นำมายื่นให้สตาฟสแกนที่หน้าห้อง <strong>28403-1</strong> เพื่อรับหมายเลขสุ่มจับรางวัล
+          </p>
+
+          <div class="rules-card">
+            <div class="rules-title">กติกาง่ายๆ หน้างาน</div>
+            <ul>
+              <li><span>1</span> ลงทะเบียนออนไลน์หรือหน้างานก่อนเวลา 13:00 น.</li>
+              <li><span>2</span> แสดงหน้า "ตั๋วของฉัน" ให้สตาฟสแกนยืนยันของขวัญ</li>
+              <li><span>3</span> เลขสุ่มจะถูกรันให้อัตโนมัติเมื่อสตาฟกดยืนยันเท่านั้น</li>
+            </ul>
+          </div>
+        </div>
+
+        <form id="registerForm" class="card form-card" novalidate>
+          <div class="card-head">
+            <h2>แบบฟอร์มลงทะเบียน</h2>
+            <span class="badge">ใช้เวลาไม่ถึง 1 นาที</span>
+          </div>
+
+          <div class="field">
+            <label for="regName">ชื่อ - นามสกุล / ชื่อเล่น <span class="req">*</span></label>
+            <input type="text" id="regName" placeholder="เช่น บัส ปฏิภณ" required autocomplete="name" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="regYear">ชั้นปี <span class="req">*</span></label>
+              <select id="regYear" required>
+                <option value="">เลือกชั้นปี</option>
+                <option value="ปี 1">ปี 1</option>
+                <option value="ปี 2">ปี 2</option>
+                <option value="ปี 3">ปี 3</option>
+                <option value="ปี 4">ปี 4</option>
+                <option value="อาจารย์/แขกรับเชิญ">อาจารย์ / แขกรับเชิญ</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="regGiftNote">คำใบ้ของขวัญ (ไม่บังคับ)</label>
+              <input type="text" id="regGiftNote" placeholder="เช่น ใช้แล้วหอมมาก" maxlength="40" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>รูปถ่ายของขวัญ <span class="req">*</span></label>
+            <label class="upload-zone" id="uploadZone" for="regPhoto">
+              <input type="file" id="regPhoto" accept="image/*" capture="environment" hidden />
+              <div id="uploadPlaceholder">
+                <div class="upload-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </div>
+                <strong>แตะเพื่อถ่ายรูป หรือเลือกไฟล์</strong>
+                <span>ระบบจะบีบอัดรูปอัตโนมัติให้โหลดไว</span>
+              </div>
+              <img id="photoPreview" class="photo-preview hidden" alt="ตัวอย่างรูปของขวัญ" />
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="btnSubmitReg">
+            ลงทะเบียนและรับ QR Code
+          </button>
+          <p class="form-hint">ข้อมูลจะถูกเก็บไว้ในเครื่องอัตโนมัติ หรือซิงค์ผ่าน Supabase หากตั้งค่าในหน้าสตาฟ</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MY TICKET -->
+    <section id="view-ticket" class="view">
+      <div class="ticket-wrapper" id="ticketContainer">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- VIEW 3: INTERACTIVE WHEEL -->
+    <section id="view-wheel" class="view">
+      <div class="section-header">
+        <div>
+          <h2>วงล้อสุ่มผู้โชคดี</h2>
+          <p class="muted">ดึงรายชื่อจากคนที่ <strong>เช็กอินแล้ว</strong> และยังไม่ได้รับรางวัลอัตโนมัติ</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-secondary" id="btnRefreshWheel">รีเฟรชรายชื่อ</button>
+          <button class="btn btn-primary" id="btnSpinWheel">หมุนวงล้อ</button>
+        </div>
+      </div>
+
+      <div class="wheel-layout">
+        <div class="wheel-stage card">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <canvas id="wheelCanvas" width="460" height="460"></canvas>
+          <div class="wheel-center-cap">CE</div>
+        </div>
+
+        <aside class="card wheel-side">
+          <div class="card-head">
+            <h3>ผู้โชคดีล่าสุด</h3>
+            <span class="badge" id="wheelCountBadge">0 คนพร้อมสุ่ม</span>
+          </div>
+          <div id="wheelResultBox" class="result-empty">
+            กดปุ่ม "หมุนวงล้อ" เพื่อเริ่มสุ่ม
+          </div>
+          <div class="divider"></div>
+          <h4 class="mini-title">ประวัติการสุ่มรอบนี้</h4>
+          <ul id="recentWinnersList" class="winner-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 4: STAGE / PROJECTOR MODE -->
+    <section id="view-stage" class="view">
+      <div class="stage-card">
+        <div class="stage-top">
+          <span class="badge badge-dark">PROJECTOR MODE · ห้อง 28403-1</span>
+          <button class="btn btn-ghost-light" id="btnFullscreen">เต็มจอ (F11)</button>
+        </div>
+
+        <div class="stage-display">
+          <div class="stage-label" id="stageLabel">พร้อมสุ่มหมายเลขของขวัญ</div>
+          <div class="stage-number" id="stageNumber">---</div>
+          <div class="stage-sub" id="stageSub">รอพิธีกรกดเริ่มสุ่ม</div>
+        </div>
+
+        <div class="stage-controls">
+          <button class="btn btn-stage-main" id="btnStageDraw">สุ่มเลขรางวัล</button>
+          <button class="btn btn-stage-alt" id="btnStageConfirm" disabled>ยืนยันมอบของขวัญ</button>
+        </div>
+
+        <!-- Built-in Host Soundboard -->
+        <div class="soundboard">
+          <span class="soundboard-label">Soundboard พิธีกร</span>
+          <div class="sound-btns">
+            <button class="sb-btn" data-sound="drumroll">รัวกลอง</button>
+            <button class="sb-btn" data-sound="fanfare">ชนะ / เปิดตัว</button>
+            <button class="sb-btn" data-sound="applause">ปรบมือ</button>
+            <button class="sb-btn" data-sound="rimshot">ตบมุก (Ba-Dum-Tss)</button>
+            <button class="sb-btn" data-sound="beep">นับถอยหลัง</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: STAFF DASHBOARD -->
+    <section id="view-staff" class="view">
+      <!-- Login Gate -->
+      <div id="staffLoginCard" class="card login-card">
+        <h2>เข้าสู่ระบบสตาฟ</h2>
+        <p class="muted">ใส่รหัสผ่านเพื่อสแกน QR ยืนยันของขวัญ จัดการรายชื่อ และดูสถิติงาน</p>
+        <form id="staffLoginForm">
+          <div class="field">
+            <label for="staffPin">รหัสผ่านสตาฟ (ค่าเริ่มต้น: 1234)</label>
+            <input type="password" id="staffPin" inputmode="numeric" placeholder="••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">ปลดล็อกหน้าสตาฟ</button>
+        </form>
+      </div>
+
+      <!-- Unlocked Console -->
+      <div id="staffConsole" class="hidden">
+        <div class="section-header">
+          <div>
+            <h2>หลังบ้านสตาฟ</h2>
+            <p class="muted">จัดการเช็กอิน รันเลขสุ่ม ส่งออก CSV และพิมพ์ใบปะหน้า A4</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-secondary" id="btnAddDemo">เพิ่มข้อมูลทดสอบ</button>
+            <button class="btn btn-secondary" id="btnExportCsv">Export CSV</button>
+            <button class="btn btn-secondary" id="btnPrintA4">พิมพ์ใบปะหน้า A4</button>
+            <button class="btn btn-danger-ghost" id="btnStaffLogout">ออกจากระบบ</button>
+          </div>
+        </div>
+
+        <!-- Quick Check-in by Ticket ID -->
+        <div class="card checkin-bar">
+          <input type="text" id="scanInput" placeholder="สแกน QR หรือพิมพ์รหัสตั๋ว เช่น CE-1024 เพื่อเช็กอินทันที" />
+          <button class="btn btn-primary" id="btnQuickCheckin">ยืนยันรับของ & รันเลข</button>
+        </div>
+
+        <!-- Year Distribution Mini Chart (SVG) -->
+        <div class="card chart-card">
+          <div class="card-head">
+            <h3>สัดส่วนผู้เข้าร่วมตามชั้นปี</h3>
+            <span class="muted" id="chartTotalText">0 คน</span>
+          </div>
+          <div id="yearChart" class="bar-chart"></div>
+        </div>
+
+        <!-- Filter & Table -->
+        <div class="card table-card">
+          <div class="table-tools">
+            <input type="search" id="staffSearch" placeholder="ค้นหาชื่อ, รหัสตั๋ว, เลขสุ่ม..." />
+            <div class="filter-pills">
+              <button class="pill active" data-filter="all">ทั้งหมด</button>
+              <button class="pill" data-filter="pending">รอเช็กอิน</button>
+              <button class="pill" data-filter="checked">เช็กอินแล้ว</button>
+              <button class="pill" data-filter="drawn">ได้รับรางวัลแล้ว</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>รหัสตั๋ว</th>
+                  <th>รูป</th>
+                  <th>ชื่อผู้เข้าร่วม</th>
+                  <th>ชั้นปี</th>
+                  <th>เลขสุ่ม</th>
+                  <th>สถานะ</th>
+                  <th class="text-right">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="staffTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Print-only A4 Sheet -->
+  <section id="printArea" class="print-only"></section>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
